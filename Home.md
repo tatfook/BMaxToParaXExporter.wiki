@@ -10,14 +10,17 @@ Paracraft是我们自主研发的3D编辑工具
 
 ## 使用方法和需求
 方法1： 通过用户界面直接导出 （参考：https://github.com/LiXizhi/STLExporter ）
+
 - Ctrl+左键选择一个或多个电影方块
 - 点击保存，并选择 `ParaX动画文件导出`
 - 弹出对话框， 输入文件名并导出，并自动生成一个模型物体到当前人物手中
 
 方法2： NPL API导出（optional）
+
 - 提供一个程序方法 XXXX.ConvertBMaxToParaX(from, to), from, to 为文件名
 
 方法3： C++ 直接加载（optional）
+
 让NPLRuntime直接可以从bmax文件加载成为ParaXModel内存对象， 我们之前已经写了大部分代码， 需要进一步支持电影方块中数据的。
 - https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel
 
