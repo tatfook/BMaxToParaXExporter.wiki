@@ -48,6 +48,12 @@ You can select some blocks in paracraft and save them to bmax file to examine a 
 For user manual of using movie blocks, please see the courses in
 - http://www.paracraft.cn/learn/movieblockcourses?lang=zh
 
+## ParaX File format
+ParaX is binary file format used exclusively in NPL Runtime for animated 3D character asset.  
+
+- ParaX models: 
+  - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/ParaXModel/XFileCharModelParser.h
+  - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/3dengine/ParaXSerializer.h
 
 ## References
 - http://www.paracraft.cn/  : see bmax model tutorial video 
