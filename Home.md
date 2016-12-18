@@ -8,14 +8,19 @@ Paracraft是我们自主研发的3D编辑工具
 本需求需要使用NPL语言开发Paracraft的一个Mod插件， 将选择的电影方块（BMAX文件或内存对象)转化为ParaX二进制文件。ParaX文件可导入Paracraft作为3D人物模型使用。
 
 
-## 使用方法
+## 使用方法和需求
 方法1： 通过用户界面直接导出 （参考：https://github.com/LiXizhi/STLExporter ）
 - Ctrl+左键选择一个或多个电影方块
 - 点击保存，并选择 `ParaX动画文件导出`
 - 弹出对话框， 输入文件名并导出，并自动生成一个模型物体到当前人物手中
 
-方法2： 程序API导出
+方法2： NPL API导出（optional）
 - 提供一个程序方法 XXXX.ConvertBMaxToParaX(from, to), from, to 为文件名
+
+方法3： C++ 直接加载（optional）
+让NPLRuntime直接可以从bmax文件加载成为ParaXModel内存对象， 我们之前已经写了大部分代码， 需要进一步支持电影方块中数据的。
+- https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel
+
 
 ## 关于BMAX和电影方块
 BMAX is short for Block Max, it is a file format used exclusively in Paracraft for storing and exchanging block data. 
@@ -50,16 +55,30 @@ For user manual of using movie blocks, please see the courses in
 
 ## ParaX File format
 ParaX is binary file format used exclusively in NPL Runtime for animated 3D character asset.  
+ParaX is like a concise version of FBX file (FBX is like BMAX file used by autodesk 3dsmax/maya, ...)
+NPL Runtime also support reading BFX file and load as ParaXModel object in C++, for user guide see [FBX](https://github.com/LiXizhi/ParaCraftSDK/wiki/FBXModel)
 
+- BMAX to ParaX converter in C++ (Lacking support for animation data in movie block)： https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel
 - ParaX models: 
   - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/ParaXModel/XFileCharModelParser.h
   - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/3dengine/ParaXSerializer.h
+  - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/3dengine/ParaXSerializer.h
+
+## BMAX movie blocks to ParaX File format Conversion Details
+- locate all movie blocks in BMAX file and ignore all other blocks. Movie blocks needs to be in the same order of 3D space (as repeater and wires indicates)
+- The first movie block is always animation id 0 (idle animation)
+- The second movie block is always animation id 4 (walk animation)
+- The animation id of the third or following movie blocks can be specified in its movie block command
+- The BMAX model(s) in the first movie block is used for defining bones and mesh (vertices, etc), please see [this code](https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel) for how to translate blocks into bones, vertices and sub meshes. BMAX models in all other movie blocks are ignored. 
+- Animation data in movie blocks are used to generate bone animations for each animation id in the final ParaXModel. 
 
 ## References
 - http://www.paracraft.cn/  : see bmax model tutorial video 
 - https://github.com/LiXizhi/NPLRuntime/wiki
 - https://github.com/LiXizhi/STLExporter
 - http://wikicraft.cn/wiki/mod/packages : see STLExporter
+- BMAX to ParaX converter in C++ (Lacking support for animation data in movie block)： https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel
+
 - ParaX models: 
   - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/ParaXModel/XFileCharModelParser.h
   - https://github.com/LiXizhi/NPLRuntime/blob/master/Client/trunk/ParaEngineClient/3dengine/ParaXSerializer.h
