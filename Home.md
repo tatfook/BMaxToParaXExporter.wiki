@@ -71,7 +71,8 @@ NPL Runtime also support reading BFX file and load as ParaXModel object in C++, 
 - locate all movie blocks in BMAX file and ignore all other blocks. Movie blocks needs to be in the same order of 3D space (as repeater and wires indicates)
 - The first movie block is always animation id 0 (idle animation)
 - The second movie block is always animation id 4 (walk animation)
-- The animation id of the third or following movie blocks can be specified in its movie block command
+- The animation id of the third or following movie blocks can be specified by a BlockSign that is adjacent to the movieblock, in the format `0:名字`. i.e.  just match `(%d+)`
+   - ![image](https://cloud.githubusercontent.com/assets/94537/24339375/ce06a5b6-12dd-11e7-8d99-866b898e4bbd.png)
 - The BMAX model(s) in the first movie block is used for defining bones and mesh (vertices, etc), please see [this code](https://github.com/LiXizhi/NPLRuntime/tree/master/Client/trunk/ParaEngineClient/BMaxModel) for how to translate blocks into bones, vertices and sub meshes. BMAX models in all other movie blocks are ignored. 
 - Animation data in movie blocks are used to generate bone animations for each animation id in the final ParaXModel. 
 
