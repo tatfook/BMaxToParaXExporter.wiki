@@ -29,3 +29,5 @@ LOD1, LOD2, LOD3.
 - 最后再放大，合并同面即可。 
 - 不停的缩小一半，直到符合某个LOD的面数要求（每个LOD都是合并面后，决定是否需要再做下一个级别的LOD）
 - 注意1： 骨骼的处理: 每个骨骼的区域单独LOD， 不影响其它骨骼，直到骨骼所在区域在某个LOD消失
+
+> work on scripting side first. C++ is only used for automatic LOD when loading complex bmax models.
