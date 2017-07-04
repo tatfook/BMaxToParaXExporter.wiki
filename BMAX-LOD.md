@@ -31,3 +31,40 @@ LOD1, LOD2, LOD3.
 - 注意1： 骨骼的处理: 每个骨骼的区域单独LOD， 不影响其它骨骼，直到骨骼所在区域在某个LOD消失
 
 > work on scripting side first. C++ is only used for automatic LOD when loading complex bmax models.
+
+# 合并同面算法细节
+
+类似面：指可见的相邻的同色并且属于同一个骨骼的未使用的面
+
+说明：将类似面合并成一个尽可能大的矩形，再把矩形沿对角线分割成2个三角形，以减少最后x文件的三角形总量。
+
+思路：从模型边界开始，遍历每个node的可见且未使用的面（IsFaceNotUse），先横向延伸寻找类似面，找出最长的x乘1矩形，更新矩形左下与右下的两个node，再尝试纵向延伸寻找类似面，找出最大的x乘y的矩形，这个过程中所有被包括在这个矩形里的面都标记为已用（SetFaceUsed）,一直重复此过程直到所有面都已经标记。
+
+
+## Rectangle模型类
+
+初始化：4个BMaxNode, 经常会是同一个Node
+
+说明：矩形类，维护4个角（左上，左下，右上，右下）4个BMaxNode，最后根据索引取出4个边界顶点沿对角线生成2个三角形，写入x文件中。
+
+
+## MergeCoplanerBlockFace函数
+
+输入：所有nodes。
+
+输出：生成的Rectangle数组
+
+说明：合并同面入口函数，遍历所有node的所有面，如果是可见的面，就调用FindCoplanerFace
+
+
+## FindCoplanerFace函数
+
+输入：Rectangle数组的引用，node:当前的node，nFaceIndex:当前是哪个面
+
+说明：用这个node去初始化一个Rectangle(当前4个node是同一个)，从4个方向（上下左右）去合并类似的面（调用FindNeighbourFace），然后把Rectangle添加到Rectangle的数组
+
+## FindNeighbourFace函数
+
+输入：当前retangle，i:方向，nFaceIndex:当前是哪个面
+
+说明：按照当前的方向去寻找相邻的node的同一个面，判断是否是类似面，如果是类似面就更新rectangle的相应方向的两个node（例如右这个方向，就更新右上和右下这两个node，矩形从x*y变成(x+1)*y） 
